@@ -7,3 +7,6 @@ data/*.db
 .venv/
 playwright-report/
 test-results/
+
+.vercel
+.env*

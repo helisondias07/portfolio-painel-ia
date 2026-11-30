@@ -2,6 +2,8 @@
 
 > Portfólio demonstrativo para vagas de Automação com IA, Análise de Dados e FDE. **Todos os pedidos, clientes, sessões e produtos deste projeto são fictícios.** Não use para decisões de negócio.
 
+> **Demo ao vivo:** [raiz/insights na Vercel](https://portfolio-painel-ia.vercel.app) · a versão pública identifica as métricas fictícias e usa respostas pré-geradas no chat, sem LLM.
+
 ## O problema
 
 Uma pessoa de operações precisa acompanhar receita, ticket médio, produtos, recompra e conversão sem depender de relatórios manuais. O MVP cria uma loja sintética reproduzível, carrega os dados em SQLite e oferece um painel local com perguntas em português que viram consultas SQL parametrizadas e somente leitura.
@@ -79,21 +81,34 @@ npm run dev
 
 Com Ollama ativo, compare os dois agentes com `python -m backend.evaluate`. Só o Qwen: `python -m backend.evaluate --model`. Só as regras: `python -m backend.evaluate --baseline`.
 
-Abra `http://localhost:3000`. A API escuta apenas em `127.0.0.1:8000`; não há deploy nem envio de dados para terceiros. Para validar o build de produção: `npm run build`.
+Abra `http://localhost:3000`. A API local escuta apenas em `127.0.0.1:8000` e não envia dados para terceiros. Para validar o build de produção: `npm run build`.
 
 ### Demo estática para Vercel
 
-O build Next.js também funciona sem SQLite, API Python ou Ollama: fora de `localhost`, o painel carrega métricas fictícias empacotadas em `src/app/demo-metrics.json`. O chat aceita duas perguntas exatas de amostra cujas respostas e SQL foram pré-geradas pelo baseline; a interface identifica cada resposta como **demo estática, pré-gerada e sem LLM**. Outras perguntas exibem instrução para usar as sugestões. Isso permite publicar uma demonstração navegável na Vercel, mas não expõe um agente SQL ao vivo. O deploy continua pendente de aprovação.
+O build Next.js também funciona sem SQLite, API Python ou Ollama: fora de `localhost`, o painel carrega métricas fictícias empacotadas em `src/app/demo-metrics.json`. O chat aceita duas perguntas exatas de amostra cujas respostas e SQL foram pré-geradas pelo baseline; a interface identifica cada resposta como **demo estática, pré-gerada e sem LLM**. Outras perguntas exibem instrução para usar as sugestões. A [demo pública](https://portfolio-painel-ia.vercel.app) está publicada no plano Vercel Hobby; não expõe um agente SQL ao vivo.
 
 ## Prints
 
-Desktop (1280 px):
+Execução local com Qwen real:
 
 ![Painel Raiz em 1280 px](docs/screenshots/dashboard-1280.png)
 
+![Painel Raiz em 375 px](docs/screenshots/dashboard-375.png)
+
+Demo Vercel com resposta pré-gerada:
+
+Desktop (1280 px):
+
+![Demo Vercel em desktop, com resposta pré-gerada](docs/screenshots/vercel-chat-1280.png)
+
 Celular (375 px):
 
-![Painel Raiz em 375 px](docs/screenshots/dashboard-375.png)
+![Demo Vercel em celular, com resposta pré-gerada](docs/screenshots/vercel-chat-375.png)
+
+Painel Vercel sem chat aberto:
+
+![Painel Vercel em desktop](docs/screenshots/vercel-dashboard-1280.png)
+![Painel Vercel em celular](docs/screenshots/vercel-dashboard-375.png)
 
 ## Próximos passos
 
@@ -103,4 +118,4 @@ Celular (375 px):
 
 ## Licença e privacidade
 
-Código de portfólio. Dados sintetizados localmente; não há dado de cliente real nem segredo no repositório. A aplicação não publica nem envia os dados para a rede.
+Código de portfólio. Dados sintetizados localmente; não há dado de cliente real nem segredo no repositório. A demo pública entrega somente os arquivos estáticos e as respostas de exemplo incluídas no projeto.
