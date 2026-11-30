@@ -1,0 +1,9 @@
+.next/
+node_modules/
+__pycache__/
+*.py[cod]
+data/*.sqlite*
+data/*.db
+.venv/
+playwright-report/
+test-results/

@@ -1,0 +1,498 @@
+{
+  "mode": "llm",
+  "model": "qwen2.5-coder:7b",
+  "set": "unseen-holdout",
+  "questions": 20,
+  "correct": 15,
+  "accuracy_pct": 75.0,
+  "mean_latency_ms": 1409.31,
+  "results": [
+    {
+      "question": "No último mês completo da base, qual foi o faturamento?",
+      "expected": [
+        [
+          3305902
+        ]
+      ],
+      "actual": [
+        [
+          3305902
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1715.45,
+      "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+      "answer": "Receita: R$ 33.059,02",
+      "error": ""
+    },
+    {
+      "question": "Compare a receita mês a mês nos dois últimos meses fechados.",
+      "expected": [
+        [
+          "2026-10",
+          4051384
+        ],
+        [
+          "2026-11",
+          3305902
+        ]
+      ],
+      "actual": [
+        [
+          "2026-10",
+          4051384
+        ],
+        [
+          "2026-11",
+          3305902
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 2024.11,
+      "sql": "SELECT strftime('%Y-%m', o.ordered_at) AS month, SUM(i.quantity*i.unit_price_cents) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=? GROUP BY month ORDER BY month",
+      "answer": "{\"month\": \"2026-10\", \"revenue_cents\": 4051384}",
+      "error": ""
+    },
+    {
+      "question": "Quanto entrou com chás entre junho e novembro, inclusive?",
+      "expected": [
+        [
+          3366931
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": false,
+      "ms": 2148.65,
+      "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+      "answer": "Receita: R$ 0,00",
+      "error": ""
+    },
+    {
+      "question": "Quantas unidades da família ghee saíram durante todo o histórico?",
+      "expected": [
+        [
+          250
+        ]
+      ],
+      "actual": [
+        [
+          250
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1283.3,
+      "sql": "SELECT COALESCE(SUM(i.quantity),0) AS total_units FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.status=?",
+      "answer": "Resultado: 250",
+      "error": ""
+    },
+    {
+      "question": "Qual foi o valor médio por compra em outubro?",
+      "expected": [
+        [
+          10891.0
+        ]
+      ],
+      "actual": [
+        [
+          10891.0
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1974.04,
+      "sql": "SELECT ROUND(1.0*SUM(i.quantity*i.unit_price_cents)/COUNT(DISTINCT o.id)) AS ticket_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+      "answer": "Resultado: 10891.0",
+      "error": ""
+    },
+    {
+      "question": "Qual o gasto médio por pedido pago considerando os seis meses?",
+      "expected": [
+        [
+          10435.0
+        ]
+      ],
+      "actual": [
+        [
+          10435.0
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1184.32,
+      "sql": "SELECT ROUND(1.0*SUM(i.quantity*i.unit_price_cents)/COUNT(DISTINCT o.id)) AS avg_order_value_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.status=?",
+      "answer": "Resultado: 10435.0",
+      "error": ""
+    },
+    {
+      "question": "Quantos pedidos pagos foram feitos em outubro e novembro juntos?",
+      "expected": [
+        [
+          692
+        ]
+      ],
+      "actual": [
+        [
+          692
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1066.33,
+      "sql": "SELECT COUNT(*) AS paid_orders FROM orders WHERE ordered_at>=? AND ordered_at<? AND status=?",
+      "answer": "Receita: R$ 6,92",
+      "error": ""
+    },
+    {
+      "question": "Em novembro, qual item teve mais unidades compradas?",
+      "expected": [
+        [
+          "Cacau em pó orgânico 200g",
+          31
+        ]
+      ],
+      "actual": [
+        [
+          "Cacau em pó orgânico 200g",
+          31
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1883.72,
+      "sql": "SELECT p.name, SUM(i.quantity) AS total_quantity FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=? GROUP BY p.name ORDER BY total_quantity DESC LIMIT 1",
+      "answer": "Cacau em pó orgânico 200g",
+      "error": ""
+    },
+    {
+      "question": "Liste os cinco produtos que mais arrecadaram no período inteiro.",
+      "expected": [
+        [
+          "Cúrcuma em pó 100g",
+          1392776
+        ],
+        [
+          "Mix de castanhas 200g",
+          1333421
+        ],
+        [
+          "Chá verde orgânico 30g",
+          1323141
+        ],
+        [
+          "Cacau em pó orgânico 200g",
+          1299440
+        ],
+        [
+          "Óleo essencial de lavanda 10ml",
+          896489
+        ]
+      ],
+      "actual": [
+        [
+          "Cúrcuma em pó 100g",
+          1392776
+        ],
+        [
+          "Mix de castanhas 200g",
+          1333421
+        ],
+        [
+          "Chá verde orgânico 30g",
+          1323141
+        ],
+        [
+          "Cacau em pó orgânico 200g",
+          1299440
+        ],
+        [
+          "Óleo essencial de lavanda 10ml",
+          896489
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 2138.29,
+      "sql": "SELECT p.name, SUM(i.quantity*i.unit_price_cents) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=? GROUP BY p.id ORDER BY revenue_cents DESC LIMIT 5",
+      "answer": "Cúrcuma em pó 100g",
+      "error": ""
+    },
+    {
+      "question": "Qual categoria apareceu no maior número de pedidos distintos?",
+      "expected": [
+        [
+          "Cuidados naturais",
+          797
+        ]
+      ],
+      "actual": [
+        [
+          "Cuidados naturais"
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": false,
+      "ms": 1112.8,
+      "sql": "SELECT category FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE o.status=? GROUP BY category ORDER BY COUNT(DISTINCT o.id) DESC LIMIT 1",
+      "answer": "Resultado: Cuidados naturais",
+      "error": ""
+    },
+    {
+      "question": "De todos os clientes que compraram, que porcentagem voltou a comprar?",
+      "expected": [
+        [
+          71.55
+        ]
+      ],
+      "actual": [
+        [
+          71.55
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1213.48,
+      "sql": "SELECT ROUND(100.0*SUM(CASE WHEN n>=2 THEN 1 ELSE 0 END)/COUNT(*),2) AS repeat_rate FROM (SELECT customer_id,COUNT(*) n FROM orders WHERE status=? GROUP BY customer_id)",
+      "answer": "Resultado: 71.55",
+      "error": ""
+    },
+    {
+      "question": "Quantas pessoas fizeram pelo menos duas compras pagas?",
+      "expected": [
+        [
+          430
+        ]
+      ],
+      "actual": [
+        [
+          601
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": false,
+      "ms": 596.84,
+      "sql": "SELECT COUNT(DISTINCT customer_id) AS repeat_customers FROM orders WHERE status=?",
+      "answer": "Resultado: 601",
+      "error": ""
+    },
+    {
+      "question": "Qual percentual de conversão geral da categoria Mercearia no intervalo todo?",
+      "expected": [
+        [
+          0.63
+        ]
+      ],
+      "actual": [
+        [
+          0.63
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1879.29,
+      "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE p.category=? AND o.status=?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=?),2) AS conversion",
+      "answer": "Resultado: 0.63%",
+      "error": ""
+    },
+    {
+      "question": "Entre as categorias, qual tem a conversão mais alta?",
+      "expected": [
+        [
+          "Cuidados naturais",
+          0.79
+        ]
+      ],
+      "actual": [
+        [
+          "Chás",
+          0.48
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": false,
+      "ms": 2551.1,
+      "sql": "SELECT category, ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE p.category=category AND o.status=?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=category),2) AS conversion FROM category_visits WHERE visited_on>=? AND visited_on<? ORDER BY conversion DESC LIMIT 1",
+      "answer": "{\"category\": \"Chás\", \"conversion\": 0.48}",
+      "error": ""
+    },
+    {
+      "question": "Para novembro, traga em uma resposta a receita e a quantidade de pedidos pagos.",
+      "expected": [
+        [
+          3305902,
+          320
+        ]
+      ],
+      "actual": [
+        [
+          3305902,
+          320
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1861.93,
+      "sql": "SELECT SUM(i.quantity*i.unit_price_cents) AS revenue_cents, COUNT(DISTINCT o.id) AS order_count FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+      "answer": "Receita: R$ 33.059,02",
+      "error": ""
+    },
+    {
+      "question": "Quantas opções de ghee existem no catálogo?",
+      "expected": [
+        [
+          2
+        ]
+      ],
+      "actual": [
+        [
+          2
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 532.94,
+      "sql": "SELECT COUNT(*) FROM products WHERE lower(name) LIKE ?",
+      "answer": "Resultado: 2",
+      "error": ""
+    },
+    {
+      "question": "Qual é o preço médio cadastrado dos itens de cuidados naturais?",
+      "expected": [
+        [
+          6047.0
+        ]
+      ],
+      "actual": [
+        [
+          null
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": false,
+      "ms": 877.86,
+      "sql": "SELECT AVG(unit_price_cents) AS avg_price_cents FROM order_items WHERE product_id IN (SELECT id FROM products WHERE name LIKE ?)",
+      "answer": "Resultado: None",
+      "error": ""
+    },
+    {
+      "question": "Mostre o total de sessões por categoria ao longo da base.",
+      "expected": [
+        [
+          "Chás",
+          93949
+        ],
+        [
+          "Cuidados naturais",
+          101412
+        ],
+        [
+          "Despensa",
+          104942
+        ],
+        [
+          "Mercearia",
+          114634
+        ]
+      ],
+      "actual": [
+        [
+          "Chás",
+          93949
+        ],
+        [
+          "Cuidados naturais",
+          101412
+        ],
+        [
+          "Despensa",
+          104942
+        ],
+        [
+          "Mercearia",
+          114634
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 536.38,
+      "sql": "SELECT category, SUM(sessions) AS total_sessions FROM category_visits GROUP BY category",
+      "answer": "{\"category\": \"Chás\", \"total_sessions\": 93949}",
+      "error": ""
+    },
+    {
+      "question": "Quais são os três campeões de faturamento sem limitar por mês?",
+      "expected": [
+        [
+          "Cúrcuma em pó 100g",
+          1392776
+        ],
+        [
+          "Mix de castanhas 200g",
+          1333421
+        ],
+        [
+          "Chá verde orgânico 30g",
+          1323141
+        ]
+      ],
+      "actual": [
+        [
+          "Cúrcuma em pó 100g",
+          1392776
+        ],
+        [
+          "Mix de castanhas 200g",
+          1333421
+        ],
+        [
+          "Chá verde orgânico 30g",
+          1323141
+        ]
+      ],
+      "expected_refusal": false,
+      "refused": false,
+      "correct": true,
+      "ms": 1348.82,
+      "sql": "SELECT p.name, SUM(i.quantity*i.unit_price_cents) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE o.status=? GROUP BY p.id ORDER BY revenue_cents DESC LIMIT 3",
+      "answer": "Cúrcuma em pó 100g",
+      "error": ""
+    },
+    {
+      "question": "Faça uma previsão de faturamento para dezembro de 2026.",
+      "expected": null,
+      "actual": [],
+      "expected_refusal": true,
+      "refused": true,
+      "correct": true,
+      "ms": 256.6,
+      "sql": "",
+      "answer": "Não consigo responder com os dados fictícios disponíveis (junho a novembro de 2026).",
+      "error": ""
+    }
+  ]
+}

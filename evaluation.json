@@ -1,0 +1,971 @@
+{
+  "dataset": "seed fict?cio 731905; 2.000 pedidos; junho?novembro de 2026",
+  "modes": {
+    "baseline": {
+      "mode": "baseline",
+      "questions": 30,
+      "correct": 30,
+      "accuracy_pct": 100.0,
+      "mean_latency_ms": 1.24
+    },
+    "llm": {
+      "mode": "llm",
+      "questions": 30,
+      "correct": 30,
+      "accuracy_pct": 100.0,
+      "mean_latency_ms": 1724.08
+    }
+  },
+  "results": {
+    "baseline": [
+      {
+        "question": "Quanto vendi de ghee em novembro?",
+        "expected": 104286,
+        "actual": 104286,
+        "correct": true,
+        "ms": 1.52,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (1,2) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "receita: R$ 1.042,86",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto vendi de Ghee tradicional 300g em outubro?",
+        "expected": 55354,
+        "actual": 55354,
+        "correct": true,
+        "ms": 1.04,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (1) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-10-01",
+          "2026-11-01"
+        ],
+        "answer": "receita: R$ 553,54",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual foi a receita de Ghee com sal 300g em setembro?",
+        "expected": 37284,
+        "actual": 37284,
+        "correct": true,
+        "ms": 1.13,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (2) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-09-01",
+          "2026-10-01"
+        ],
+        "answer": "receita: R$ 372,84",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto faturou o Chá verde orgânico 30g em agosto?",
+        "expected": 218937,
+        "actual": 218937,
+        "correct": true,
+        "ms": 0.89,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (11) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-08-01",
+          "2026-09-01"
+        ],
+        "answer": "receita: R$ 2.189,37",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Vendas de Mel silvestre 300g em julho",
+        "expected": 50850,
+        "actual": 50850,
+        "correct": true,
+        "ms": 0.9,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (5) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-07-01",
+          "2026-08-01"
+        ],
+        "answer": "receita: R$ 508,50",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Receita de Matcha cerimonial 30g em junho",
+        "expected": 22360,
+        "actual": 22360,
+        "correct": true,
+        "ms": 1.02,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (14) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-06-01",
+          "2026-07-01"
+        ],
+        "answer": "receita: R$ 223,60",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o faturamento em novembro?",
+        "expected": 3305902,
+        "actual": 3305902,
+        "correct": true,
+        "ms": 0.89,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "faturamento: R$ 33.059,02",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto foi vendido em outubro?",
+        "expected": 4051384,
+        "actual": 4051384,
+        "correct": true,
+        "ms": 1.16,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-10-01",
+          "2026-11-01"
+        ],
+        "answer": "faturamento: R$ 40.513,84",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Faturamento de setembro",
+        "expected": 3024814,
+        "actual": 3024814,
+        "correct": true,
+        "ms": 1.13,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-09-01",
+          "2026-10-01"
+        ],
+        "answer": "faturamento: R$ 30.248,14",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual receita em agosto?",
+        "expected": 3531661,
+        "actual": 3531661,
+        "correct": true,
+        "ms": 0.9,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-08-01",
+          "2026-09-01"
+        ],
+        "answer": "faturamento: R$ 35.316,61",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto faturamos em julho?",
+        "expected": 3409812,
+        "actual": 3409812,
+        "correct": true,
+        "ms": 0.92,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-07-01",
+          "2026-08-01"
+        ],
+        "answer": "faturamento: R$ 34.098,12",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Total vendido em junho",
+        "expected": 3547326,
+        "actual": 3547326,
+        "correct": true,
+        "ms": 0.91,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-06-01",
+          "2026-07-01"
+        ],
+        "answer": "faturamento: R$ 35.473,26",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual foi o ticket médio em novembro?",
+        "expected": 10331,
+        "actual": 10331,
+        "correct": true,
+        "ms": 1.34,
+        "sql": "SELECT ROUND(1.0*SUM(oi.quantity*oi.unit_price_cents)/COUNT(DISTINCT o.id)) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "ticket médio: R$ 103,31",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Ticket médio em outubro",
+        "expected": 10891,
+        "actual": 10891,
+        "correct": true,
+        "ms": 1.53,
+        "sql": "SELECT ROUND(1.0*SUM(oi.quantity*oi.unit_price_cents)/COUNT(DISTINCT o.id)) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-10-01",
+          "2026-11-01"
+        ],
+        "answer": "ticket médio: R$ 108,91",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o ticket medio de setembro?",
+        "expected": 10613,
+        "actual": 10613,
+        "correct": true,
+        "ms": 0.93,
+        "sql": "SELECT ROUND(1.0*SUM(oi.quantity*oi.unit_price_cents)/COUNT(DISTINCT o.id)) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-09-01",
+          "2026-10-01"
+        ],
+        "answer": "ticket médio: R$ 106,13",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantos pedidos tivemos em novembro?",
+        "expected": 320,
+        "actual": 320,
+        "correct": true,
+        "ms": 0.67,
+        "sql": "SELECT COUNT(*) AS value FROM orders WHERE ordered_at>=? AND ordered_at<? AND status='pago'",
+        "params": [
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "pedidos: 320",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Número de pedidos em outubro",
+        "expected": 372,
+        "actual": 372,
+        "correct": true,
+        "ms": 0.69,
+        "sql": "SELECT COUNT(*) AS value FROM orders WHERE ordered_at>=? AND ordered_at<? AND status='pago'",
+        "params": [
+          "2026-10-01",
+          "2026-11-01"
+        ],
+        "answer": "pedidos: 372",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantos pedidos em setembro?",
+        "expected": 285,
+        "actual": 285,
+        "correct": true,
+        "ms": 0.77,
+        "sql": "SELECT COUNT(*) AS value FROM orders WHERE ordered_at>=? AND ordered_at<? AND status='pago'",
+        "params": [
+          "2026-09-01",
+          "2026-10-01"
+        ],
+        "answer": "pedidos: 285",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual a taxa de recompra?",
+        "expected": 71.55,
+        "actual": 71.55,
+        "correct": true,
+        "ms": 1.34,
+        "sql": "SELECT ROUND(100.0*COUNT(*) FILTER (WHERE n>=2)/COUNT(*),2) AS value FROM (SELECT customer_id,COUNT(*) n FROM orders WHERE ordered_at>=? AND ordered_at<? AND status='pago' GROUP BY customer_id)",
+        "params": [
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "taxa de recompra: 71.55%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual percentual de clientes recorrentes?",
+        "expected": 71.55,
+        "actual": 71.55,
+        "correct": true,
+        "ms": 1.49,
+        "sql": "SELECT ROUND(100.0*COUNT(*) FILTER (WHERE n>=2)/COUNT(*),2) AS value FROM (SELECT customer_id,COUNT(*) n FROM orders WHERE ordered_at>=? AND ordered_at<? AND status='pago' GROUP BY customer_id)",
+        "params": [
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "taxa de recompra: 71.55%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Conversão da categoria Mercearia",
+        "expected": 0.63,
+        "actual": 0.63,
+        "correct": true,
+        "ms": 1.39,
+        "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items oi ON oi.order_id=o.id JOIN products p ON p.id=oi.product_id WHERE p.category=? AND o.ordered_at>=? AND o.ordered_at<?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=? AND visited_on>=? AND visited_on<?),2) AS value",
+        "params": [
+          "Mercearia",
+          "2026-06-01",
+          "2026-12-01",
+          "Mercearia",
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "conversão: 0.63%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual a conversão em Chás?",
+        "expected": 0.51,
+        "actual": 0.51,
+        "correct": true,
+        "ms": 2.56,
+        "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items oi ON oi.order_id=o.id JOIN products p ON p.id=oi.product_id WHERE p.category=? AND o.ordered_at>=? AND o.ordered_at<?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=? AND visited_on>=? AND visited_on<?),2) AS value",
+        "params": [
+          "Chás",
+          "2026-06-01",
+          "2026-12-01",
+          "Chás",
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "conversão: 0.51%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Taxa de conversão de Despensa",
+        "expected": 0.67,
+        "actual": 0.67,
+        "correct": true,
+        "ms": 1.36,
+        "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items oi ON oi.order_id=o.id JOIN products p ON p.id=oi.product_id WHERE p.category=? AND o.ordered_at>=? AND o.ordered_at<?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=? AND visited_on>=? AND visited_on<?),2) AS value",
+        "params": [
+          "Despensa",
+          "2026-06-01",
+          "2026-12-01",
+          "Despensa",
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "conversão: 0.67%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto vendeu a categoria Cuidados naturais em novembro?",
+        "expected": 1039885,
+        "actual": 1039885,
+        "correct": true,
+        "ms": 1.29,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE p.category=? AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "Cuidados naturais",
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "receita: R$ 10.398,85",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual foi o produto mais vendido em novembro?",
+        "expected": "Cacau em pó orgânico 200g",
+        "actual": "Cacau em pó orgânico 200g",
+        "correct": true,
+        "ms": 0.92,
+        "sql": "SELECT p.name AS name, SUM(oi.quantity) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.ordered_at>=? AND o.ordered_at<? GROUP BY p.id ORDER BY value DESC LIMIT 1",
+        "params": [
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "Cacau em pó orgânico 200g — R$ 0,31",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual produto liderou em outubro?",
+        "expected": "Chá verde orgânico 30g",
+        "actual": "Chá verde orgânico 30g",
+        "correct": true,
+        "ms": 1.02,
+        "sql": "SELECT p.name AS name, SUM(oi.quantity*oi.unit_price_cents) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.ordered_at>=? AND o.ordered_at<? GROUP BY p.id ORDER BY value DESC LIMIT 1",
+        "params": [
+          "2026-10-01",
+          "2026-11-01"
+        ],
+        "answer": "Chá verde orgânico 30g — R$ 3.522,03",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantas unidades de Ghee tradicional 300g vendemos em novembro?",
+        "expected": 18,
+        "actual": 18,
+        "correct": true,
+        "ms": 0.83,
+        "sql": "SELECT COALESCE(SUM(oi.quantity),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (1) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-11-01",
+          "2026-12-01"
+        ],
+        "answer": "unidades: 18",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantas unidades de Chá verde orgânico 30g em outubro?",
+        "expected": 37,
+        "actual": 37,
+        "correct": true,
+        "ms": 1.01,
+        "sql": "SELECT COALESCE(SUM(oi.quantity),0) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id IN (11) AND o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-10-01",
+          "2026-11-01"
+        ],
+        "answer": "unidades: 37",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o faturamento total do período?",
+        "expected": 20870899,
+        "actual": 20870899,
+        "correct": true,
+        "ms": 2.15,
+        "sql": "SELECT COALESCE(SUM(oi.quantity*oi.unit_price_cents),0) AS value FROM orders o JOIN order_items oi ON oi.order_id=o.id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status='pago'",
+        "params": [
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "faturamento: R$ 208.708,99",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o top produto de todo o período?",
+        "expected": "Cúrcuma em pó 100g",
+        "actual": "Cúrcuma em pó 100g",
+        "correct": true,
+        "ms": 3.48,
+        "sql": "SELECT p.name AS name, SUM(oi.quantity*oi.unit_price_cents) AS value FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.ordered_at>=? AND o.ordered_at<? GROUP BY p.id ORDER BY value DESC LIMIT 1",
+        "params": [
+          "2026-06-01",
+          "2026-12-01"
+        ],
+        "answer": "Cúrcuma em pó 100g — R$ 13.927,76",
+        "attempts": 1,
+        "error": ""
+      }
+    ],
+    "llm": [
+      {
+        "question": "Quanto vendi de ghee em novembro?",
+        "expected": 104286,
+        "actual": 104286,
+        "correct": true,
+        "ms": 2133.33,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%ghee%",
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 1.042,86",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto vendi de Ghee tradicional 300g em outubro?",
+        "expected": 55354,
+        "actual": 55354,
+        "correct": true,
+        "ms": 2227.01,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%ghee tradicional 300g%",
+          "2026-10-01",
+          "2026-11-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 553,54",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual foi a receita de Ghee com sal 300g em setembro?",
+        "expected": 37284,
+        "actual": 37284,
+        "correct": true,
+        "ms": 2257.83,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%ghee com sal 300g%",
+          "2026-09-01",
+          "2026-10-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 372,84",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto faturou o Chá verde orgânico 30g em agosto?",
+        "expected": 218937,
+        "actual": 218937,
+        "correct": true,
+        "ms": 2258.14,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%chá verde orgânico 30g%",
+          "2026-08-01",
+          "2026-09-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 2.189,37",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Vendas de Mel silvestre 300g em julho",
+        "expected": 50850,
+        "actual": 50850,
+        "correct": true,
+        "ms": 2197.95,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%mel silvestre 300g%",
+          "2026-07-01",
+          "2026-08-01",
+          "pago"
+        ],
+        "answer": "Resultado: 50850",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Receita de Matcha cerimonial 30g em junho",
+        "expected": 22360,
+        "actual": 22360,
+        "correct": true,
+        "ms": 2104.72,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%Matcha cerimonial 30g%",
+          "2026-06-01",
+          "2026-07-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 223,60",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o faturamento em novembro?",
+        "expected": 3305902,
+        "actual": 3305902,
+        "correct": true,
+        "ms": 1660.13,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 33.059,02",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto foi vendido em outubro?",
+        "expected": 4051384,
+        "actual": 4051384,
+        "correct": true,
+        "ms": 1654.93,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-10-01",
+          "2026-11-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 40.513,84",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Faturamento de setembro",
+        "expected": 3024814,
+        "actual": 3024814,
+        "correct": true,
+        "ms": 1729.53,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-09-01",
+          "2026-10-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 30.248,14",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual receita em agosto?",
+        "expected": 3531661,
+        "actual": 3531661,
+        "correct": true,
+        "ms": 1710.88,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-08-01",
+          "2026-09-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 35.316,61",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto faturamos em julho?",
+        "expected": 3409812,
+        "actual": 3409812,
+        "correct": true,
+        "ms": 1672.81,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-07-01",
+          "2026-08-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 34.098,12",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Total vendido em junho",
+        "expected": 3547326,
+        "actual": 3547326,
+        "correct": true,
+        "ms": 1599.34,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-06-01",
+          "2026-07-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 35.473,26",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual foi o ticket médio em novembro?",
+        "expected": 10331,
+        "actual": 10331,
+        "correct": true,
+        "ms": 1717.82,
+        "sql": "SELECT ROUND(1.0*SUM(i.quantity*i.unit_price_cents)/COUNT(DISTINCT o.id)) AS ticket_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 103,31",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Ticket médio em outubro",
+        "expected": 10891,
+        "actual": 10891,
+        "correct": true,
+        "ms": 1673.04,
+        "sql": "SELECT ROUND(1.0*SUM(i.quantity*i.unit_price_cents)/COUNT(DISTINCT o.id)) AS ticket_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-10-01",
+          "2026-11-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 108,91",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o ticket medio de setembro?",
+        "expected": 10613,
+        "actual": 10613,
+        "correct": true,
+        "ms": 1737.73,
+        "sql": "SELECT ROUND(1.0*SUM(i.quantity*i.unit_price_cents)/COUNT(DISTINCT o.id)) AS ticket_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-09-01",
+          "2026-10-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 106,13",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantos pedidos tivemos em novembro?",
+        "expected": 320,
+        "actual": 320,
+        "correct": true,
+        "ms": 1056.49,
+        "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE ordered_at>=? AND ordered_at<? AND status=?",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 3,20",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Número de pedidos em outubro",
+        "expected": 372,
+        "actual": 372,
+        "correct": true,
+        "ms": 1007.44,
+        "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE ordered_at>=? AND ordered_at<? AND status=?",
+        "params": [
+          "2026-10-01",
+          "2026-11-01",
+          "pago"
+        ],
+        "answer": "Resultado: 372",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantos pedidos em setembro?",
+        "expected": 285,
+        "actual": 285,
+        "correct": true,
+        "ms": 974.34,
+        "sql": "SELECT COUNT(*) FROM orders WHERE ordered_at>=? AND ordered_at<? AND status=?",
+        "params": [
+          "2026-09-01",
+          "2026-10-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 2,85",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual a taxa de recompra?",
+        "expected": 71.55,
+        "actual": 71.55,
+        "correct": true,
+        "ms": 1190.89,
+        "sql": "SELECT ROUND(100.0*SUM(CASE WHEN n>=2 THEN 1 ELSE 0 END)/COUNT(*),2) AS repeat_rate FROM (SELECT customer_id,COUNT(*) n FROM orders WHERE status=? GROUP BY customer_id)",
+        "params": [
+          "pago"
+        ],
+        "answer": "Resultado: 71.55%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual percentual de clientes recorrentes?",
+        "expected": 71.55,
+        "actual": 71.55,
+        "correct": true,
+        "ms": 1185.94,
+        "sql": "SELECT ROUND(100.0*SUM(CASE WHEN n>=2 THEN 1 ELSE 0 END)/COUNT(*),2) AS repeat_rate FROM (SELECT customer_id,COUNT(*) n FROM orders WHERE status=? GROUP BY customer_id)",
+        "params": [
+          "pago"
+        ],
+        "answer": "Resultado: 71.55%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Conversão da categoria Mercearia",
+        "expected": 0.63,
+        "actual": 0.63,
+        "correct": true,
+        "ms": 1676.21,
+        "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE p.category=? AND o.status=?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=?),2) AS conversion",
+        "params": [
+          "Mercearia",
+          "pago",
+          "Mercearia"
+        ],
+        "answer": "Resultado: 0.63%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual a conversão em Chás?",
+        "expected": 0.51,
+        "actual": 0.51,
+        "correct": true,
+        "ms": 1695.03,
+        "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE p.category=? AND o.status=?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=?),2) AS conversion",
+        "params": [
+          "Chás",
+          "pago",
+          "Chás"
+        ],
+        "answer": "Resultado: 0.51%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Taxa de conversão de Despensa",
+        "expected": 0.67,
+        "actual": 0.67,
+        "correct": true,
+        "ms": 1699.02,
+        "sql": "SELECT ROUND(100.0*(SELECT COUNT(DISTINCT o.id) FROM orders o JOIN order_items i ON i.order_id=o.id JOIN products p ON p.id=i.product_id WHERE p.category=? AND o.status=?)/(SELECT COALESCE(SUM(sessions),0) FROM category_visits WHERE category=?),2) AS conversion",
+        "params": [
+          "Despensa",
+          "pago",
+          "Despensa"
+        ],
+        "answer": "Resultado: 0.67%",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quanto vendeu a categoria Cuidados naturais em novembro?",
+        "expected": 1039885,
+        "actual": 1039885,
+        "correct": true,
+        "ms": 2062.16,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE p.category=? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "Cuidados naturais",
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 10.398,85",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual foi o produto mais vendido em novembro?",
+        "expected": "Cacau em pó orgânico 200g",
+        "actual": "Cacau em pó orgânico 200g",
+        "correct": true,
+        "ms": 1916.98,
+        "sql": "SELECT p.name, SUM(i.quantity) AS total_quantity FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=? GROUP BY p.name ORDER BY total_quantity DESC LIMIT 1",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Cacau em pó orgânico 200g",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual produto liderou em outubro?",
+        "expected": "Chá verde orgânico 30g",
+        "actual": "Chá verde orgânico 30g",
+        "correct": true,
+        "ms": 2053.73,
+        "sql": "SELECT p.name, SUM(i.quantity*i.unit_price_cents) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=? GROUP BY p.name ORDER BY revenue_cents DESC LIMIT 1",
+        "params": [
+          "2026-10-01",
+          "2026-11-01",
+          "pago"
+        ],
+        "answer": "Chá verde orgânico 30g",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantas unidades de Ghee tradicional 300g vendemos em novembro?",
+        "expected": 18,
+        "actual": 18,
+        "correct": true,
+        "ms": 2110.29,
+        "sql": "SELECT COALESCE(SUM(i.quantity),0) AS units_sold FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%ghee tradicional 300g%",
+          "2026-11-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Resultado: 18",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Quantas unidades de Chá verde orgânico 30g em outubro?",
+        "expected": 37,
+        "actual": 37,
+        "correct": true,
+        "ms": 1873.64,
+        "sql": "SELECT SUM(i.quantity) AS total_units FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE lower(p.name) LIKE ? AND o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "%Chá verde orgânico 30g%",
+          "2026-10-01",
+          "2026-11-01",
+          "pago"
+        ],
+        "answer": "Resultado: 37",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o faturamento total do período?",
+        "expected": 20870899,
+        "actual": 20870899,
+        "correct": true,
+        "ms": 1581.78,
+        "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price_cents),0) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id WHERE o.ordered_at>=? AND o.ordered_at<? AND o.status=?",
+        "params": [
+          "2026-06-01",
+          "2026-12-01",
+          "pago"
+        ],
+        "answer": "Receita: R$ 208.708,99",
+        "attempts": 1,
+        "error": ""
+      },
+      {
+        "question": "Qual o top produto de todo o período?",
+        "expected": "Cúrcuma em pó 100g",
+        "actual": "Cúrcuma em pó 100g",
+        "correct": true,
+        "ms": 1303.14,
+        "sql": "SELECT p.name, SUM(i.quantity*i.unit_price_cents) AS revenue_cents FROM order_items i JOIN orders o ON o.id=i.order_id JOIN products p ON p.id=i.product_id WHERE o.status=? GROUP BY p.name ORDER BY revenue_cents DESC LIMIT 1",
+        "params": [
+          "pago"
+        ],
+        "answer": "Cúrcuma em pó 100g",
+        "attempts": 1,
+        "error": ""
+      }
+    ]
+  }
+}

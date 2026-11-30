@@ -1,0 +1,36 @@
+{
+  "stage": "prompt inicial, antes dos exemplos e das regras de período",
+  "note": "Observações reais de ajuste; não fazem parte da pontuação final de 30 perguntas.",
+  "observed_errors": [
+    {
+      "question": "Quanto vendi de ghee em novembro?",
+      "generated_sql_excerpt": "p.name = 'ghee' AND ordered_at LIKE '2023-11-%'",
+      "expected_cents": 104286,
+      "observed_cents": 0,
+      "cause": "O modelo inventou 2023 e comparou o nome inteiro, que não existe no catálogo."
+    },
+    {
+      "question": "Qual foi o ticket médio em novembro?",
+      "expected_cents_rounded": 10331,
+      "observed_cents": 10330,
+      "cause": "Divisão inteira do SQLite truncou o resultado; corrigido com multiplicador 1.0."
+    },
+    {
+      "question": "Conversão da categoria Mercearia",
+      "expected_pct_full_period": 0.63,
+      "observed_pct_november_only": 0.61,
+      "cause": "O modelo inventou novembro embora a pergunta não informasse período."
+    },
+    {
+      "question": "Qual a conversão em Chás?",
+      "expected_pct_full_period": 0.51,
+      "observed_pct_november_only": 0.48,
+      "cause": "O modelo inventou novembro embora a pergunta não informasse período."
+    }
+  ],
+  "corrections": [
+    "Fixar o ano do seed em 2026 e explicitar os limites ISO dos meses.",
+    "Forçar divisão real no ticket médio.",
+    "Explicitar que pergunta sem mês usa todo o período e adicionar exemplos correspondentes."
+  ]
+}
